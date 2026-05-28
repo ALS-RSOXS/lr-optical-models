@@ -1,0 +1,45 @@
+# Temporary files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.ipynb_checkpoints/
+*.swp
+*.swo
+*~
+
+# Environment
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project datasets scaffold
+@data/**
+!@data/**/
+!@data/**/README.md
+!@data/**/.gitkeep
+
+# Local agent state
+.cursor/hooks/state/
+
+# Local model scaffold
+@models/**
+!@models/**/
+!@models/**/README.md
+!@models/**/.gitkeep
+
+# Legacy paths (do not use; replaced by @data/@models)
+data/**
+models/**

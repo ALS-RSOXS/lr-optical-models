@@ -1,0 +1,18 @@
+[hub]
+namespace = "als-rixs"
+
+[[models]]
+model_type = "optical"
+material = "cu"
+local_path = "@models/optical/cu"
+repo_id = "als-rixs/optical-cu"
+repo_type = "model"
+revision = "main"
+
+[[models]]
+model_type = "optical"
+material = "cu2o"
+local_path = "@models/optical/cu2o"
+repo_id = "als-rixs/optical-cu2o"
+repo_type = "model"
+revision = "main"

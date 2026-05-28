@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lr-optical-models"
+version = "0.1.0"
+description = "Long-range optical models, NEXAFS/OOC analysis, and manuscript workflows"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=1.17.0",
+    "jupyterlab>=4.5.7",
+    "matplotlib>=3.10.9",
+    "notebook>=7.5.6",
+    "numpy>=2.4.6",
+    "pandas>=3.0.3",
+    "polars>=1.41.1",
+    "pyarrow>=24.0.0",
+    "ruff>=0.15.15",
+    "scipy>=1.17.1",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["utils*"]
+
+[tool.ruff]
+include = ["**/*.py", "**/*.ipynb"]
+exclude = [
+    ".git",
+    "__pycache__",
+    ".venv",
+    "venv",
+    ".ipynb_checkpoints",
+    "*.egg-info",
+]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM", "T20", "ARG", "PIE", "PLR", "PT", "RUF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint.per-file-ignores]
+"**/*.ipynb" = [
+    "E402",
+    "F401",
+    "F811",
+    "T201",
+    "N806",
+    "PLR0913",
+    "PLR2004",
+]
+"scripts/*.py" = ["T201", "PLR2004", "SIM102", "E501"]
+"src/utils/helpers/io.py" = ["PLR0913", "E501"]
