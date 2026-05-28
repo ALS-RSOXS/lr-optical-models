@@ -13,6 +13,7 @@ Requires-Dist: pandas>=3.0.3
 Requires-Dist: polars>=1.41.1
 Requires-Dist: pyarrow>=24.0.0
 Requires-Dist: ruff>=0.15.15
+Requires-Dist: scienceplots>=2.2.1
 Requires-Dist: scipy>=1.17.1
 
 # LR Optical Models

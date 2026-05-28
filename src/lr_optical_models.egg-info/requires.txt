@@ -7,4 +7,5 @@ pandas>=3.0.3
 polars>=1.41.1
 pyarrow>=24.0.0
 ruff>=0.15.15
+scienceplots>=2.2.1
 scipy>=1.17.1
