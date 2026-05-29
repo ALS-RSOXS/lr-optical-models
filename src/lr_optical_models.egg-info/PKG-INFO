@@ -10,6 +10,7 @@ Requires-Dist: matplotlib>=3.10.9
 Requires-Dist: notebook>=7.5.6
 Requires-Dist: numpy>=2.4.6
 Requires-Dist: pandas>=3.0.3
+Requires-Dist: periodictable>=2.1.0
 Requires-Dist: polars>=1.41.1
 Requires-Dist: pyarrow>=24.0.0
 Requires-Dist: ruff>=0.15.15
