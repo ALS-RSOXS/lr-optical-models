@@ -6,6 +6,7 @@ Requires-Python: >=3.12
 Description-Content-Type: text/markdown
 Requires-Dist: huggingface-hub>=1.17.0
 Requires-Dist: jupyterlab>=4.5.7
+Requires-Dist: kkcalc2
 Requires-Dist: matplotlib>=3.10.9
 Requires-Dist: notebook>=7.5.6
 Requires-Dist: numpy>=2.4.6

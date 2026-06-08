@@ -1023,6 +1023,15 @@ wheels = [
 ]
 
 [[package]]
+name = "kkcalc2"
+version = "1.0.0"
+source = { git = "https://github.com/xraysoftmat/kkcalc.git#e750040f96fded5cf8044282d6db9a84e96d353c" }
+dependencies = [
+    { name = "numpy" },
+    { name = "scipy" },
+]
+
+[[package]]
 name = "lark"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1038,6 +1047,7 @@ source = { editable = "." }
 dependencies = [
     { name = "huggingface-hub" },
     { name = "jupyterlab" },
+    { name = "kkcalc2" },
     { name = "matplotlib" },
     { name = "notebook" },
     { name = "numpy" },
@@ -1054,6 +1064,7 @@ dependencies = [
 requires-dist = [
     { name = "huggingface-hub", specifier = ">=1.17.0" },
     { name = "jupyterlab", specifier = ">=4.5.7" },
+    { name = "kkcalc2", git = "https://github.com/xraysoftmat/kkcalc.git" },
     { name = "matplotlib", specifier = ">=3.10.9" },
     { name = "notebook", specifier = ">=7.5.6" },
     { name = "numpy", specifier = ">=2.4.6" },
