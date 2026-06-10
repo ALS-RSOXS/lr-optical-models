@@ -356,16 +356,17 @@ def optical_artifact_relpath(method: str, product: str = "oc") -> str:
     return f"{method_key}/{product_key}.csv"
 
 
+def _exp_csv_header_index(lines: list[str]) -> int | None:
+    for idx, line in enumerate(lines):
+        first = line.split(",", maxsplit=1)[0].strip().lower()
+        if first in {"energy", "enegy"}:
+            return idx
+    return None
+
+
 def _read_exp_csv(path: Path) -> pd.DataFrame:
     lines = path.read_text().splitlines()
-    header_idx = next(
-        (
-            idx
-            for idx, line in enumerate(lines)
-            if line.split(",", maxsplit=1)[0].strip().lower() in {"energy", "enegy"}
-        ),
-        None,
-    )
+    header_idx = _exp_csv_header_index(lines)
     if header_idx is None:
         frame = pd.read_csv(path)
     else:
@@ -373,6 +374,68 @@ def _read_exp_csv(path: Path) -> pd.DataFrame:
     if "enegy" in frame.columns:
         frame = frame.rename(columns={"enegy": "energy"})
     return frame
+
+
+def _exp_csv_preamble(path: Path) -> list[str]:
+    lines = path.read_text().splitlines()
+    header_idx = _exp_csv_header_index(lines)
+    if header_idx is None:
+        return []
+    return lines[:header_idx]
+
+
+def _exp_csv_header_names(path: Path) -> list[str]:
+    lines = path.read_text().splitlines()
+    header_idx = _exp_csv_header_index(lines)
+    if header_idx is None:
+        return pd.read_csv(path, nrows=0).columns.tolist()
+    return [part.strip() for part in lines[header_idx].split(",")]
+
+
+def write_exp_csv(path: Path, frame: pd.DataFrame) -> None:
+    """
+    Overwrite an experimental optical CSV while preserving any metadata preamble.
+
+    Renames the ``energy`` column back to the on-disk header spelling when the
+    source file used the legacy ``enegy`` label.
+
+    Parameters
+    ----------
+    path : Path
+        Destination CSV path.
+    frame : pandas.DataFrame
+        Table to write starting at the data header row.
+
+    Raises
+    ------
+    FileNotFoundError
+        If ``path`` does not exist and no preamble can be inferred.
+    """
+    if not path.exists():
+        raise FileNotFoundError(f"Cannot preserve preamble; file not found: {path}")
+    preamble = _exp_csv_preamble(path)
+    header_names = _exp_csv_header_names(path)
+    out = frame.copy()
+    if header_names and header_names[0].lower() == "enegy" and "energy" in out.columns:
+        out = out.rename(columns={"energy": "enegy"})
+    out = out[[col for col in header_names if col in out.columns]]
+    body = out.to_csv(index=False, header=False, lineterminator="\n").rstrip("\n")
+    lines = preamble + [",".join(out.columns)] + (body.splitlines() if body else [])
+    path.write_text("\n".join(lines) + "\n")
+
+
+def write_optical_csv(path: Path, frame: pd.DataFrame) -> None:
+    """
+    Write a plain optical-model CSV without experimental metadata preamble.
+
+    Parameters
+    ----------
+    path : Path
+        Destination CSV path.
+    frame : pandas.DataFrame
+        Table to serialize.
+    """
+    frame.to_csv(path, index=False)
 
 
 def read_oc(

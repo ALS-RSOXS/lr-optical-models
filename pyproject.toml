@@ -67,3 +67,4 @@ kkcalc2 = { git = "https://github.com/xraysoftmat/kkcalc.git" }
 ]
 "scripts/*.py" = ["T201", "PLR2004", "SIM102", "E501"]
 "src/utils/helpers/io.py" = ["PLR0913", "E501"]
+"src/utils/building_block_pipeline.py" = ["PLR0913"]
