@@ -16,18 +16,12 @@ from scipy.special import dawsn
 
 from utils.helpers.io import read_oc
 
+from .peak_set import SQRT2, sigma_from_width
 from .step_edge import StepEdgeParams, step_beta_total
-
-SQRT2 = np.sqrt(2.0)
 
 MIN_PLAUSIBLE_WIDTH_EV = 0.3  # below this, a table width is a data-entry artifact, not fit
 # (the smallest legitimate tabulated width across both materials is ~0.49 eV;
 # the one known artifact is ~1.8e-4 eV, so 0.3 catches only genuine outliers)
-
-
-def sigma_from_width(width: np.ndarray) -> np.ndarray:
-    """igor_1e_half convention: sigma = width / sqrt(2)."""
-    return np.asarray(width, dtype=float) / SQRT2
 
 
 def load_raw_peak_table(material: str) -> pd.DataFrame:

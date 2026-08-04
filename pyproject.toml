@@ -30,7 +30,7 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["utils*"]
+include = ["utils*", "optical_model*", "saxs_sim*"]
 
 [tool.ruff]
 include = ["**/*.py", "**/*.ipynb"]
@@ -56,6 +56,11 @@ skip-magic-trailing-comma = false
 [tool.uv.sources]
 kkcalc2 = { git = "https://github.com/xraysoftmat/kkcalc.git" }
 
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
 [tool.ruff.lint.per-file-ignores]
 "**/*.ipynb" = [
     "E402",
@@ -69,3 +74,5 @@ kkcalc2 = { git = "https://github.com/xraysoftmat/kkcalc.git" }
 "scripts/*.py" = ["T201", "PLR2004", "SIM102", "E501"]
 "src/utils/helpers/io.py" = ["PLR0913", "E501"]
 "src/utils/building_block_pipeline.py" = ["PLR0913"]
+"src/optical_model/*.py" = ["E501", "PLR0913", "PLR0915", "PLR0912", "PLR0911"]
+"tests/**/*.py" = ["PLR2004", "T201"]

@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git commit -m ' *)",
+      "Bash(/Users/hduva/.claude/plugins/cache/claude-plugins-official/superpowers/6.1.1/skills/subagent-driven-development/scripts/review-package 944e4991d0e38b2f4594ee3991dbaae4127d7b08 HEAD)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -c \"import json; nb = json.load\\(open\\('notebooks/optical_models/validation-building-block.ipynb'\\)\\); last = nb['cells'][-1]; print\\('Cell type:', last['cell_type']\\); print\\('Outputs:', len\\(last.get\\('outputs', []\\)\\)\\); [print\\('  -', o.get\\('name', o.get\\('text', o.get\\('output_type', 'unknown'\\)\\)\\)\\) for o in last.get\\('outputs', []\\)]\")",
+      "Bash(python3 -c 'import json; nb = json.load\\(open\\('\\\\''notebooks/optical_models/validation-building-block.ipynb'\\\\''\\)\\); *)",
+      "Bash(/Users/hduva/.claude/plugins/cache/claude-plugins-official/superpowers/6.1.1/skills/subagent-driven-development/scripts/review-package 37755473f956a1dce20d3045a1f685228c75e725 HEAD)",
+      "Bash(.venv/bin/python3 -c \"import scipy; print\\(scipy.__version__\\)\")",
+      "Bash(.venv/bin/python3 -)",
+      "Bash(python3 -)",
+      "Bash(cp -r @models/optical/cu/bb /private/tmp/claude-501/-Users-hduva-projects-lr-optical-models/f345862b-6753-48b1-8acd-84217b04c243/scratchpad/bb_backup/cu_bb)",
+      "Bash(cp -r @models/optical/cu2o/bb /private/tmp/claude-501/-Users-hduva-projects-lr-optical-models/f345862b-6753-48b1-8acd-84217b04c243/scratchpad/bb_backup/cu2o_bb)",
+      "Bash(rm -f /private/tmp/claude-501/-Users-hduva-projects-lr-optical-models/f345862b-6753-48b1-8acd-84217b04c243/scratchpad/nb_check/*.png)",
+      "Bash(.venv/bin/python -c ' *)",
+      "Bash(.venv/bin/python -)",
+      "Bash(cp /private/tmp/claude-501/-Users-hduva-projects-lr-optical-models/f345862b-6753-48b1-8acd-84217b04c243/scratchpad/bb_backup/cu_bb/* @models/optical/cu/bb/)",
+      "Bash(cp /private/tmp/claude-501/-Users-hduva-projects-lr-optical-models/f345862b-6753-48b1-8acd-84217b04c243/scratchpad/bb_backup/cu2o_bb/* @models/optical/cu2o/bb/)",
+      "Bash(rm -f *)"
+    ],
+    "additionalDirectories": [
+      "/private/tmp/claude-501/-Users-hduva-projects-lr-optical-models/f345862b-6753-48b1-8acd-84217b04c243/scratchpad/nb_check"
+    ]
+  }
+}

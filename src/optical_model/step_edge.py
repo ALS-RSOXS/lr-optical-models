@@ -1,4 +1,10 @@
-"""Analytic ionization step-edge model.
+"""Analytic ionization step-edge model (legacy flat-parameter path).
+
+.. deprecated::
+    Prefer :class:`optical_model.edge.StepEdge` with ``Parameter``-wrapped
+    continuum / ionization steps. This module remains for
+    :mod:`optical_model.building_block` and older scripts; new code should not
+    extend ``StepEdgeParams``.
 
 Erf-broadened absorption step (beta) with its Kramers-Kronig-consistent
 dispersive (delta) counterpart, built from a closed-form Dawson-function
@@ -67,7 +73,7 @@ class StepEdgeParams:
         )
 
     @classmethod
-    def from_vector(cls, vec: np.ndarray, rmse: float = float("nan")) -> "StepEdgeParams":
+    def from_vector(cls, vec: np.ndarray, rmse: float = float("nan")) -> StepEdgeParams:
         values = [float(v) for v in vec]
         return cls(*values, rmse=rmse)
 

@@ -1,5 +1,12 @@
 """Full building-block optical model: analytic step edge + resonant peaks.
 
+.. deprecated::
+    Prefer :class:`optical_model.optics.OpticalModel` with
+    :class:`~optical_model.edge.StepEdge` and :class:`~optical_model.peak_set.PeakSet`,
+    constructed via :func:`optical_model.construct.construct_building_block` or
+    :func:`optical_model.refine.refine_to_nexafs`. This raw-scale pipeline remains
+    for SAXS co-refinement seeds and historical artifacts.
+
 Everything here is fit directly against the raw experimental NEXAFS beta
 (``exp/beta.csv``, ``exp/bkg.csv``) on whatever absolute scale that raw
 measurement happens to be on -- no bare-atom or ``oc.csv`` normalization, and

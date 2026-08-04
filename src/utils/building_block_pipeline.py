@@ -11,9 +11,9 @@ import numpy as np
 import pandas as pd
 from kkcalc2 import stoichiometry
 from kkcalc2.models import asf_im, asp_db_im, asp_db_im_extended
-from periodictable.xsf import index_of_refraction
 from scipy.special import dawsn
 
+from optical_model.normalize import AffineNorm, bare_atom_beta
 from utils.helpers.io import (
     optical_artifact_relpath,
     read_oc,
@@ -30,14 +30,6 @@ _WIDTH_RULES: Final[dict[str, Callable[[np.ndarray], np.ndarray]]] = {
     "width = 1/e half (Igor)": lambda widths: widths / _SQRT2,
 }
 _NORM_RULE_NAMES: Final = ("height = peak", "height = area")
-
-
-@dataclass(frozen=True)
-class AffineNorm:
-    """Affine map from experimental beta to bare-atom beta off resonance."""
-
-    scale: float
-    shift: float
 
 
 @dataclass(frozen=True)
@@ -69,34 +61,6 @@ class BuildingBlockPipelineResult:
     df_oc_out: pd.DataFrame
     df_bb_out: pd.DataFrame
     rule_table: pd.DataFrame
-
-
-def bare_atom_beta(
-    element: str,
-    energy_ev: np.ndarray,
-    *,
-    density: float = 1.0,
-) -> np.ndarray:
-    """
-    Compute bare-atom beta on an energy grid in eV.
-
-    Parameters
-    ----------
-    element : str
-        Periodic-table symbol passed to ``periodictable`` (for example ``"Cu"``).
-    energy_ev : numpy.ndarray
-        Photon energies in eV.
-    density : float, optional
-        Mass density in g/cm^3 for the bare-atom tabulation.
-
-    Returns
-    -------
-    numpy.ndarray
-        Bare-atom beta values aligned with ``energy_ev``.
-    """
-    energy_kev = np.asarray(energy_ev) * 1e-3
-    n = index_of_refraction(element, density=density, energy=energy_kev)
-    return -np.asarray(n.imag)
 
 
 def fit_affine_beta_norm(

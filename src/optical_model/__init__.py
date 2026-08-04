@@ -1,4 +1,4 @@
-"""Building-block optical constants model: analytic step edge + resonant peaks."""
+"""Building-block optical constants: peaks, step edges, refine, and viz."""
 
 from .building_block import (
     MaterialOpticalModel,
@@ -6,18 +6,120 @@ from .building_block import (
     load_material_model,
     save_material_model,
 )
+from .complexity import (
+    ICScores,
+    PeakComplexityCandidate,
+    PeakComplexityResult,
+    count_free_parameters,
+    drop_most_overlapping_peak,
+    gaussian_ic,
+    peak_pairwise_overlap,
+    select_peak_complexity,
+)
+from .construct import ConstructionStrategy, construct_building_block
+from .edge import Continuum, ContinuumAnchorRegions, IonizationStep, StepEdge
+from .kk import delta_on_grid, kk_transform_beta
+from .normalize import AffineNorm, bare_atom_beta, normalize_to_bare_atom
+from .optics import OpticalModel
+from .parameter import Parameter
+from .peak_set import Peak, PeakSet, filter_peaks_by_energy, sigma_from_width
 from .peaks import load_raw_peak_table, peak_beta_grid, refit_degenerate_peaks
+from .policy import ConstructionPolicy
+from .qant import QantExport, load_qant_export, optical_model_from_qant
+from .refine import (
+    EnergyDependentWidthLaw,
+    NormalizedNexafs,
+    PeakGrowResult,
+    RefineConstraints,
+    RefineResult,
+    energy_fit_mask,
+    export_refine_result,
+    grow_peaks_from_residual,
+    identify_peaks,
+    joint_polish,
+    label_peaks_by_edge,
+    load_bb_starting_point,
+    load_normalized_nexafs,
+    merge_peak_sets,
+    model_residual,
+    propose_peaks_from_residual,
+    refine_to_nexafs,
+    refit_peak_widths_heights,
+    step_flattened_residual,
+    window_rmse,
+)
 from .step_edge import StepEdgeParams, fit_step_edge, step_beta_total
+from .viz import (
+    plot_oc,
+    plot_peaks,
+    plot_refine_comparison,
+    shade_anchors,
+    shade_excludes,
+)
 
 __all__ = [
+    "AffineNorm",
+    "ConstructionPolicy",
+    "ConstructionStrategy",
+    "Continuum",
+    "ContinuumAnchorRegions",
+    "EnergyDependentWidthLaw",
+    "ICScores",
+    "IonizationStep",
     "MaterialOpticalModel",
-    "build_material_model",
-    "load_material_model",
-    "save_material_model",
-    "load_raw_peak_table",
-    "peak_beta_grid",
-    "refit_degenerate_peaks",
+    "NormalizedNexafs",
+    "OpticalModel",
+    "Parameter",
+    "Peak",
+    "PeakComplexityCandidate",
+    "PeakComplexityResult",
+    "PeakGrowResult",
+    "PeakSet",
+    "QantExport",
+    "RefineConstraints",
+    "RefineResult",
+    "StepEdge",
     "StepEdgeParams",
+    "bare_atom_beta",
+    "build_material_model",
+    "construct_building_block",
+    "count_free_parameters",
+    "delta_on_grid",
+    "drop_most_overlapping_peak",
+    "energy_fit_mask",
+    "export_refine_result",
+    "filter_peaks_by_energy",
     "fit_step_edge",
+    "gaussian_ic",
+    "grow_peaks_from_residual",
+    "identify_peaks",
+    "joint_polish",
+    "kk_transform_beta",
+    "label_peaks_by_edge",
+    "load_bb_starting_point",
+    "load_material_model",
+    "load_normalized_nexafs",
+    "load_qant_export",
+    "load_raw_peak_table",
+    "merge_peak_sets",
+    "model_residual",
+    "normalize_to_bare_atom",
+    "optical_model_from_qant",
+    "peak_beta_grid",
+    "peak_pairwise_overlap",
+    "plot_oc",
+    "plot_peaks",
+    "plot_refine_comparison",
+    "propose_peaks_from_residual",
+    "refine_to_nexafs",
+    "refit_degenerate_peaks",
+    "refit_peak_widths_heights",
+    "save_material_model",
+    "select_peak_complexity",
+    "shade_anchors",
+    "shade_excludes",
+    "sigma_from_width",
     "step_beta_total",
+    "step_flattened_residual",
+    "window_rmse",
 ]
