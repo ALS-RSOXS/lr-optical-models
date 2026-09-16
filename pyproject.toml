@@ -59,7 +59,6 @@ skip-magic-trailing-comma = false
 
 [tool.uv.sources]
 kkcalc2 = { git = "https://github.com/xraysoftmat/kkcalc.git" }
-refloxide = { path = "../refloxide" }
 
 [dependency-groups]
 dev = [

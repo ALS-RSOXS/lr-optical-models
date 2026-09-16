@@ -489,17 +489,6 @@ wheels = [
 ]
 
 [[package]]
-name = "dotenv"
-version = "0.9.9"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "python-dotenv" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b2/b7/545d2c10c1fc15e48653c91efde329a790f2eecfbbf2bd16003b5db2bab0/dotenv-0.9.9-py2.py3-none-any.whl", hash = "sha256:29cf74a087b31dafdb5a446b6d7e11cbce8ed2741540e2339c69fbef92c94ce9", size = 1892, upload-time = "2025-02-19T22:15:01.647Z" },
-]
-
-[[package]]
 name = "emcee"
 version = "3.1.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1192,7 +1181,7 @@ requires-dist = [
     { name = "pint", specifier = ">=0.25.3" },
     { name = "polars", specifier = ">=1.41.1" },
     { name = "pyarrow", specifier = ">=24.0.0" },
-    { name = "refloxide", directory = "../refloxide" },
+    { name = "refloxide" },
     { name = "refnx", specifier = ">=0.1.67" },
     { name = "ruff", specifier = ">=0.15.15" },
     { name = "scienceplots", specifier = ">=2.2.1" },
@@ -1957,15 +1946,6 @@ wheels = [
 ]
 
 [[package]]
-name = "python-dotenv"
-version = "1.2.3"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/6a/53/ed9d74092561d4b01a2ef1349d52cdbc135e526c245f366b089cfca6de49/python_dotenv-1.2.3.tar.gz", hash = "sha256:a20a594dabeaa385725aa239d5244871c143ecb356add8a20fcf23773a6c3a35", size = 58945, upload-time = "2026-08-16T16:54:54.067Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/0d/17/c5c6b53ddc18f297992099b3d9ec16c855c0ccc83263a21fe4d1c625ec6c/python_dotenv-1.2.3-py3-none-any.whl", hash = "sha256:904552145e8bfed22162c09dab1c2b9b54fefa7b23ba780f4f26ca0316b0f0d9", size = 22780, upload-time = "2026-08-16T16:54:52.473Z" },
-]
-
-[[package]]
 name = "python-json-logger"
 version = "4.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2098,48 +2078,28 @@ wheels = [
 [[package]]
 name = "refloxide"
 version = "0.1.6"
-source = { directory = "../refloxide" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "dotenv" },
     { name = "tqdm" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "dotenv", specifier = ">=0.9.9" },
-    { name = "tqdm", specifier = ">=4.68.4" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "ipykernel", specifier = ">=7.2.0" },
-    { name = "marimo", specifier = ">=0.23.9" },
-    { name = "matplotlib", specifier = ">=3.10.9" },
-    { name = "maturin", specifier = ">=1.13.1" },
-    { name = "numpy", specifier = ">=2.0" },
-    { name = "periodictable", specifier = ">=2.1.0" },
-    { name = "prek", specifier = ">=0.1.0" },
-    { name = "pyarrow", specifier = ">=20.0.0" },
-    { name = "pysentry-rs", specifier = ">=0.1.0" },
-    { name = "pytest", specifier = ">=9.0.0" },
-    { name = "pytest-cov", specifier = ">=7.0.0" },
-    { name = "refnx", specifier = ">=0.1.63" },
-    { name = "ruff", specifier = ">=0.14.14" },
-    { name = "ty", specifier = ">=0.0.14" },
-]
-docs = [
-    { name = "mkdocs", specifier = ">=1.6.0" },
-    { name = "mkdocs-rsoxs", marker = "python_full_version >= '3.13'", specifier = ">=0.1.2" },
-    { name = "mkdocstrings-python", specifier = ">=2.0.1" },
-    { name = "pymdown-extensions", specifier = ">=11.0.0" },
-]
-plugin = [
-    { name = "arviz", specifier = ">=1.1.0" },
-    { name = "marimo", specifier = ">=0.23.9" },
-    { name = "periodictable", specifier = ">=2.1.0" },
-    { name = "polars", specifier = ">=1.40.1" },
-    { name = "pyarrow", specifier = ">=20.0.0" },
-    { name = "refnx", specifier = ">=0.1.63" },
+sdist = { url = "https://files.pythonhosted.org/packages/62/27/e5af15513f051b5756545c1535bafded0f9308a7acf12ff64b836897a367/refloxide-0.1.6.tar.gz", hash = "sha256:fcef65f8095867bb897faadf29424517719c1026dcb512e46aab9812a2fef7d5", size = 3578251, upload-time = "2026-09-09T21:04:52.438Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b7/22/ff8ac6a944c340029da4f1a80db688c5fbc6d121dc85e736418495976603/refloxide-0.1.6-cp312-cp312-macosx_10_12_x86_64.whl", hash = "sha256:61536cc8f054f8a5505de55b0e40cca3554700fe3ece2db97df61015a24fd389", size = 530092, upload-time = "2026-09-09T21:04:31.471Z" },
+    { url = "https://files.pythonhosted.org/packages/78/cb/ff0f958236119e44f8265158933dbfbe75f2ba8af6b9e76696c0752b4883/refloxide-0.1.6-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:18ae983dacc888491bf9eef299dee50582a89244941c1892e8c43612b0a83cde", size = 522054, upload-time = "2026-09-09T21:04:32.962Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/85/e84737e3ddbba70d9f5e44ef4649e6a404c5e21473bc3ec673c26c8d5191/refloxide-0.1.6-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:85c894a5879beb4d0a0fe603e0d3941696f5a79418a32f05e6d31f82e8e6291a", size = 572734, upload-time = "2026-09-09T21:04:34.369Z" },
+    { url = "https://files.pythonhosted.org/packages/43/18/1bc7069730d4ddbc19b3f9ea993518c4be6d5bb463b0f8bc187b23eb85ac/refloxide-0.1.6-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:4597b52529034fc93041cc6d1be3e3c0471190b349254a6646a9bd1bfcd2ce26", size = 583101, upload-time = "2026-09-09T21:04:35.648Z" },
+    { url = "https://files.pythonhosted.org/packages/54/11/af98893e1846f2303fdb942840fb3ab5ec4c529acdb5bc753f3fe13d240f/refloxide-0.1.6-cp312-cp312-win_amd64.whl", hash = "sha256:d952a851a9edf377468ef1364b2833762cae6e561031538e772b9b40927da882", size = 410164, upload-time = "2026-09-09T21:04:37.058Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/f1/350230d460ea713315b8e5a317e6be3dfb78b5ea9de4671acf10a9703a93/refloxide-0.1.6-cp313-cp313-macosx_10_12_x86_64.whl", hash = "sha256:204c6ef5eac43eccc4dab3d3c6c97bee203e892dbcdb9686b59a46a97eb3ab70", size = 529700, upload-time = "2026-09-09T21:04:38.494Z" },
+    { url = "https://files.pythonhosted.org/packages/02/53/c8de8933f9207ec95fa5c4315abe9b763563636ed6639aa4afd0803d318c/refloxide-0.1.6-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:4046a730315b47ae5ac764f342a5cb6e51def2af19fe57b4e4a74e100b8ac96b", size = 521443, upload-time = "2026-09-09T21:04:39.918Z" },
+    { url = "https://files.pythonhosted.org/packages/07/ba/ba3f5e5fe241072701177a0ed8d46f3f934316eb5368434753caa0eb8706/refloxide-0.1.6-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:74c8cb567dc05f0abf5dc40ddc7c8ebdf778a4bd3b89878061dc9204e5fa6b5d", size = 572271, upload-time = "2026-09-09T21:04:41.035Z" },
+    { url = "https://files.pythonhosted.org/packages/10/4e/926c72c266ffdb9e2b76854e072b8cf4d180023144c5fb29e06f7afd0166/refloxide-0.1.6-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:ddd3e014db632aa2e63bd451ce12b54839456818634303674bff153c39c888a4", size = 581974, upload-time = "2026-09-09T21:04:42.231Z" },
+    { url = "https://files.pythonhosted.org/packages/13/df/c07e93e5666a1ee69684ed2012abc42e575698f94a9fe8b4aa0bc25f526c/refloxide-0.1.6-cp313-cp313-win_amd64.whl", hash = "sha256:6dbc338b7f963e0390a3dee5d6f5fe51c28f6cec33182470d4f8d09c8d8c5ed0", size = 409858, upload-time = "2026-09-09T21:04:43.582Z" },
+    { url = "https://files.pythonhosted.org/packages/91/63/60f130a8cf43a3f001207c5d827cb6b46e2c087a3d0f8cd25698420648bf/refloxide-0.1.6-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:96facd5c86118366568577957c6ee7fc7c85220b7e345f753240f4ffc20c4be0", size = 570555, upload-time = "2026-09-09T21:04:44.665Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/f0/511263b135df4a7a3c89423d78a7f5f22198eb3117849bd6dc93c2007e53/refloxide-0.1.6-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:c905f827c34ae6596b9498e4d42bf9bc0bb4b2fea57cc0ae99999ad862b34bd5", size = 578865, upload-time = "2026-09-09T21:04:45.992Z" },
+    { url = "https://files.pythonhosted.org/packages/84/63/01c802ea9f9fcaf1ed6e4944e8acd2f28b4370e952606e63fd64276ae7e1/refloxide-0.1.6-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:150217e60412799745d90c2517cff3959ec95f14a8ca7ce59095d3a02b3bcf97", size = 568979, upload-time = "2026-09-09T21:04:47.302Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/bc/34f5408c3521e09c1e06da365f86347aac169cc6f49fe5f23bae2ec5861f/refloxide-0.1.6-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:c2eb32b99952eadcb3c3c48355c8204023b3241135fe06fbd83d3278c4937095", size = 580536, upload-time = "2026-09-09T21:04:48.563Z" },
+    { url = "https://files.pythonhosted.org/packages/95/6b/3bb7c81870ab912eca4124d1c31e8e2438e6defb85b3fd6749b57fe335a4/refloxide-0.1.6-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:3fef84ee75fd44f87c5fd659a081308cd2da9cecfa5d8348f6555ee88b4b3e24", size = 579025, upload-time = "2026-09-09T21:04:49.874Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/d8/561715d66b49bd3115cccf697600971041f8a23deaf32687f2464f14bdd3/refloxide-0.1.6-cp315-cp315t-manylinux_2_28_x86_64.whl", hash = "sha256:8c4fe64f31e431146b9869e0d1253fe6b7368f50d59925fd6e4deaf89cec7bfe", size = 580643, upload-time = "2026-09-09T21:04:51.005Z" },
 ]
 
 [[package]]
