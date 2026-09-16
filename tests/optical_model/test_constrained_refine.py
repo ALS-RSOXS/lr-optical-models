@@ -31,7 +31,7 @@ def test_energy_dependent_width_law_ramps() -> None:
 def test_cu2o_energy_dependent_caps_first_peak_and_max() -> None:
     free = refine_to_nexafs("cu2o", "Cu2O")
     constrained = refine_to_nexafs(
-        "cu2o", "Cu2O", constraints=RefineConstraints.for_cu2o()
+        "cu2o", "Cu2O", constraints=RefineConstraints.for_edge("Cu", "L")
     )
     free_widths = np.array([float(p.width.value) for p in free.optics.peaks])
     cons_peaks = constrained.optics.peaks.to_frame().sort_values("location")

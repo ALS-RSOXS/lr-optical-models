@@ -116,8 +116,8 @@ class PeakSet:
         return iter(self._peaks)
 
     def __getitem__(self, key: int | str) -> Peak:
-        if isinstance(key, int):
-            return self._peaks[key]
+        if isinstance(key, (int, np.integer)):
+            return self._peaks[int(key)]
         for peak in self._peaks:
             if peak.label == key:
                 return peak

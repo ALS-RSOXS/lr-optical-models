@@ -9,17 +9,21 @@ description = "Long-range optical models, NEXAFS/OOC analysis, and manuscript wo
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "cdsaxs>=0.0.2",
     "huggingface-hub>=1.17.0",
     "jupyterlab>=4.5.7",
     "kkcalc2",
     "matplotlib>=3.10.9",
     "notebook>=7.5.6",
     "numpy>=2.4.6",
+    "openpyxl>=3.1.5",
     "pandas>=3.0.3",
     "periodictable>=2.1.0",
     "pint>=0.25.3",
     "polars>=1.41.1",
     "pyarrow>=24.0.0",
+    "refloxide",
+    "refnx>=0.1.67",
     "ruff>=0.15.15",
     "scienceplots>=2.2.1",
     "scipy>=1.17.1",
@@ -55,6 +59,7 @@ skip-magic-trailing-comma = false
 
 [tool.uv.sources]
 kkcalc2 = { git = "https://github.com/xraysoftmat/kkcalc.git" }
+refloxide = { path = "../refloxide" }
 
 [dependency-groups]
 dev = [
@@ -71,7 +76,8 @@ dev = [
     "PLR0913",
     "PLR2004",
 ]
-"scripts/*.py" = ["T201", "PLR2004", "SIM102", "E501"]
+"scripts/*.py" = ["T201", "PLR2004", "SIM102", "E501", "PLR0913"]
+"scripts/demo_scattering/*.py" = ["T201", "PLR2004", "SIM102", "E501", "PLR0913", "N806"]
 "src/utils/helpers/io.py" = ["PLR0913", "E501"]
 "src/utils/building_block_pipeline.py" = ["PLR0913"]
 "src/optical_model/*.py" = ["E501", "PLR0913", "PLR0915", "PLR0912", "PLR0911"]

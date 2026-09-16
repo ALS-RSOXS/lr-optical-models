@@ -13,6 +13,7 @@ from optical_model import (
     load_normalized_nexafs,
     refine_to_nexafs,
 )
+from optical_model.materials import CU
 
 
 def test_apply_vector_preserves_frozen_decay_vary() -> None:
@@ -50,7 +51,7 @@ def test_load_normalized_nexafs_shapes() -> None:
 
 
 def test_refine_to_nexafs_accepts_construction_policy() -> None:
-    policy = ConstructionPolicy.for_cu()
+    policy = ConstructionPolicy.for_edge(**CU)
     result = refine_to_nexafs("cu", policy=policy)
     assert result.constraints is policy.constraints
     locs = np.array([float(p.energy.value) for p in result.optics.peaks])

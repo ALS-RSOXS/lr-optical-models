@@ -137,24 +137,34 @@ def count_free_parameters(
 ) -> int:
     """Count free parameters used for AIC/BIC under joint-polish conventions.
 
-    Continuum / step parameters with ``vary=True`` each contribute one.
+    Continuum / step parameters with ``vary=True`` each contribute one
+    unless ``step_edge.pieces`` is set, in which case polynomial
+    coefficients stay frozen. The erf width still counts, and the erf
+    center counts when ``constraints.max_step_energy_shift_ev > 0``.
     Each peak contributes 2 (width, height) when locations are held, or 3
     when ``constraints.location_window_ev > 0``.
     """
     k = 0
-    if step_edge.continuum.bkg.vary:
-        k += 1
-    if step_edge.continuum.slope.vary:
-        k += 1
-    for step in step_edge.steps.values():
-        if step.energy.vary:
+    if step_edge.pieces is None:
+        if step_edge.continuum.bkg.vary:
             k += 1
-        if step.height.vary:
+        if step_edge.continuum.slope.vary:
             k += 1
-        if step.width.vary:
-            k += 1
-        if step.decay is not None and step.decay.vary:
-            k += 1
+        for step in step_edge.steps.values():
+            if step.energy.vary:
+                k += 1
+            if step.height.vary:
+                k += 1
+            if step.width.vary:
+                k += 1
+            if step.decay is not None and step.decay.vary:
+                k += 1
+    else:
+        for step in step_edge.steps.values():
+            if float(constraints.max_step_energy_shift_ev) > 0.0:
+                k += 1
+            if step.width.vary:
+                k += 1
     per_peak = 3 if float(constraints.location_window_ev) > 0.0 else 2
     k += len(peaks) * per_peak
     return int(k)

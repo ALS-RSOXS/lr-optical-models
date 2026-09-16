@@ -6,10 +6,12 @@ src/lr_optical_models.egg-info/dependency_links.txt
 src/lr_optical_models.egg-info/requires.txt
 src/lr_optical_models.egg-info/top_level.txt
 src/optical_model/__init__.py
+src/optical_model/bookended_multi.py
 src/optical_model/building_block.py
 src/optical_model/complexity.py
 src/optical_model/constants.py
 src/optical_model/construct.py
+src/optical_model/dft_seeds.py
 src/optical_model/edge.py
 src/optical_model/io.py
 src/optical_model/kk.py
@@ -26,6 +28,10 @@ src/optical_model/repl_cu.py
 src/optical_model/repl_cu2o.py
 src/optical_model/step_edge.py
 src/optical_model/viz.py
+src/optical_model/materials/__init__.py
+src/optical_model/materials/alq3.py
+src/optical_model/materials/cu.py
+src/optical_model/materials/cu2o.py
 src/saxs_sim/__init__.py
 src/saxs_sim/form_factors.py
 src/saxs_sim/optics.py

@@ -19,6 +19,7 @@ from optical_model import (
     select_peak_complexity,
 )
 from optical_model.complexity import masked_rss
+from optical_model.materials import CU
 from optical_model.normalize import AffineNorm
 from optical_model.refine import NormalizedNexafs
 
@@ -111,7 +112,9 @@ def test_select_peak_complexity_overlap_ladder_runs_to_one() -> None:
         delta_oc=np.zeros_like(beta),
         bare_atom=edge.beta(energy),
     )
-    policy = ConstructionPolicy.for_cu().with_constraints(RefineConstraints.for_cu())
+    policy = ConstructionPolicy.for_edge(**CU).with_constraints(
+        RefineConstraints.for_edge("Cu", "L")
+    )
     policy = replace(
         policy,
         exclude_windows=(),
@@ -165,7 +168,9 @@ def test_select_peak_complexity_synthetic_recovers_few_peaks() -> None:
         delta_oc=np.zeros_like(beta),
         bare_atom=edge.beta(energy),
     )
-    policy = ConstructionPolicy.for_cu().with_constraints(RefineConstraints.for_cu())
+    policy = ConstructionPolicy.for_edge(**CU).with_constraints(
+        RefineConstraints.for_edge("Cu", "L")
+    )
     policy = replace(
         policy,
         exclude_windows=(),

@@ -4,17 +4,21 @@ Version: 0.1.0
 Summary: Long-range optical models, NEXAFS/OOC analysis, and manuscript workflows
 Requires-Python: >=3.12
 Description-Content-Type: text/markdown
+Requires-Dist: cdsaxs>=0.0.2
 Requires-Dist: huggingface-hub>=1.17.0
 Requires-Dist: jupyterlab>=4.5.7
 Requires-Dist: kkcalc2
 Requires-Dist: matplotlib>=3.10.9
 Requires-Dist: notebook>=7.5.6
 Requires-Dist: numpy>=2.4.6
+Requires-Dist: openpyxl>=3.1.5
 Requires-Dist: pandas>=3.0.3
 Requires-Dist: periodictable>=2.1.0
 Requires-Dist: pint>=0.25.3
 Requires-Dist: polars>=1.41.1
 Requires-Dist: pyarrow>=24.0.0
+Requires-Dist: refloxide
+Requires-Dist: refnx>=0.1.67
 Requires-Dist: ruff>=0.15.15
 Requires-Dist: scienceplots>=2.2.1
 Requires-Dist: scipy>=1.17.1

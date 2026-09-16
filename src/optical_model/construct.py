@@ -31,18 +31,16 @@ def _fit_step_from_policy(
     *,
     density: float = 1.0,
 ) -> StepEdge:
-    template = StepEdge.for_element(data.chemical, edge="L")
+    template = StepEdge.for_element(data.chemical, edge=policy.edge_family)
     scale0 = float(np.median(data.beta_bkg)) / float(template.continuum.bkg.value)
-    template = StepEdge.from_ionization_json(
-        template.to_ionization_dict(), scale=scale0
-    )
+    template = template.rescaled(scale0)
     return template.fit_to_background(
         data.energy_bkg,
         data.beta_bkg,
         vary_edge_energies=False,
         bare_atom=data.bare_atom_on(data.energy_bkg, density=density),
         anchors=policy.anchors,
-        fit_mask=policy.energy_fit_mask(data.energy_bkg),
+        fit_mask=policy.continuum_fit_mask(data.energy_bkg),
         max_step_width_ev=policy.constraints.max_step_width_ev,
         max_continuum_slope=policy.constraints.max_continuum_slope,
         max_step_decay=policy.constraints.max_step_decay,
