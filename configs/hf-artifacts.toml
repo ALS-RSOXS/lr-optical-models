@@ -40,3 +40,11 @@ local_path = "@models/checkpoints/alq3_density_stratification"
 repo_id = "als-rixs/checkpoints-alq3_density_stratification"
 repo_type = "model"
 revision = "main"
+
+[[models]]
+model_type = "checkpoints"
+material = "alq3_fit_series"
+local_path = "@models/checkpoints/alq3_fit_series"
+repo_id = "als-rixs/checkpoints-alq3_fit_series"
+repo_type = "model"
+revision = "main"
