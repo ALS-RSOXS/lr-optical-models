@@ -16,3 +16,11 @@ local_path = "@models/optical/cu2o"
 repo_id = "als-rixs/optical-cu2o"
 repo_type = "model"
 revision = "main"
+
+[[models]]
+model_type = "checkpoints"
+material = "alq3_density_stratification"
+local_path = "@models/checkpoints/alq3_density_stratification"
+repo_id = "als-rixs/checkpoints-alq3_density_stratification"
+repo_type = "model"
+revision = "main"
