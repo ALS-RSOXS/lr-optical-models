@@ -84,8 +84,8 @@ RUN_LOG = CHECKPOINT_DIR / "background_run.log"
 CANONICAL_HEIGHT_FIT_PKL = CHECKPOINT_DIR / "best_height_fit.pkl"
 CANONICAL_HEIGHT_FIT_JSON = CHECKPOINT_DIR / "best_height_fit.json"
 
-DATA_S = resolve_special_path("@data/TCTA_0_P100_XRR.dat")
-DATA_P = resolve_special_path("@data/TCTA_0_P190_XRR.dat")
+DATA_S = resolve_special_path("@data/xrr/tcta/TCTA_0_P100_XRR.dat")
+DATA_P = resolve_special_path("@data/xrr/tcta/TCTA_0_P190_XRR.dat")
 
 policy = ConstructionPolicy.for_edge(**ALQ3)
 MATERIAL = policy.material

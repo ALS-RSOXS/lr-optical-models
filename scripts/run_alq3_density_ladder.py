@@ -59,8 +59,8 @@ RUN_LOG = CHECKPOINT_DIR / "background_run.log"
 policy = ConstructionPolicy.for_edge(**ALQ3)
 ALQ3_FORMULA = policy.chemical
 MATERIAL = policy.material
-DATA_S = resolve_special_path("@data/TCTA_0_P100_XRR.dat")
-DATA_P = resolve_special_path("@data/TCTA_0_P190_XRR.dat")
+DATA_S = resolve_special_path("@data/xrr/tcta/TCTA_0_P100_XRR.dat")
+DATA_P = resolve_special_path("@data/xrr/tcta/TCTA_0_P190_XRR.dat")
 
 
 def _configure_logging() -> logging.Logger:

@@ -1,6 +1,14 @@
 [hub]
 namespace = "als-rixs"
 
+[[data]]
+experiment_type = "xrr"
+material = "tcta"
+local_path = "@data/xrr/tcta"
+repo_id = "als-rixs/xrr-tcta"
+repo_type = "dataset"
+revision = "main"
+
 [[models]]
 model_type = "optical"
 material = "cu"
