@@ -26,6 +26,14 @@ repo_type = "model"
 revision = "main"
 
 [[models]]
+model_type = "optical"
+material = "alq3"
+local_path = "@models/optical/alq3"
+repo_id = "als-rixs/optical-alq3"
+repo_type = "model"
+revision = "main"
+
+[[models]]
 model_type = "checkpoints"
 material = "alq3_density_stratification"
 local_path = "@models/checkpoints/alq3_density_stratification"
